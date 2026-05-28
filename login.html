@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | BS Vehicle Services</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.6)),
+                url('https://images.unsplash.com/photo-1494905998402-395d579af36f?q=80&w=2048&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .login-card {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            width: 900px;
+            min-height: 600px;
+            overflow: hidden;
+            border-radius: 30px;
+        }
+
+        .login-branding {
+            background: var(--grad-primary);
+            padding: 3rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+
+
+        .login-form-area {
+            padding: 4rem;
+            background: var(--bg-card);
+        }
+
+        .tab-box {
+            background: var(--bg-dark);
+            padding: 0.4rem;
+            border-radius: 100px;
+            display: flex;
+            margin-bottom: 2.5rem;
+        }
+
+        .login-tab {
+            flex: 1;
+            padding: 0.8rem;
+            text-align: center;
+            cursor: pointer;
+            border-radius: 100px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: 0.3s;
+            color: var(--text-muted);
+        }
+
+        .login-tab.active {
+            background: var(--primary);
+            color: white;
+            box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
+        }
+
+        @media (max-width: 850px) {
+            .login-card {
+                grid-template-columns: 1fr;
+                width: 95%;
+                max-width: 450px;
+            }
+
+            .login-branding {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="login-card glass animate">
+        <div class="login-branding">
+            <div>
+                <a href="/" class="logo" style="color:white">
+                    <img src="{{ url_for('static', filename='images/logo.png') }}" alt="NextGen" class="logo-img"
+                        style="height: 60px;">
+                    <span style="font-weight:800">NextGen</span>
+                </a>
+                <p style="margin-top: 1rem; opacity: 0.8;">The benchmark of automotive excellence.</p>
+            </div>
+            <div>
+                <h3 style="font-size: 2rem; margin-bottom: 1rem;">Experience <br>Next-Gen Care</h3>
+                <p style="font-size: 0.9rem; opacity: 0.7;">Securely access your vehicle maintenance ecosystem.</p>
+            </div>
+        </div>
+
+        <div class="login-form-area">
+            <h2 style="margin-bottom: 0.5rem; font-size: 1.75rem;">Welcome Back</h2>
+            <p style="color:var(--text-muted); margin-bottom: 2.5rem; font-size: 0.9rem;">Please select your role and
+                sign in.</p>
+
+            <div class="tab-box">
+                <div class="login-tab active" data-role="customer" onclick="switchLoginTab(this)">Customer</div>
+                <div class="login-tab" data-role="technician" onclick="switchLoginTab(this)">Technician</div>
+                <div class="login-tab" data-role="admin" onclick="switchLoginTab(this)">Admin</div>
+            </div>
+
+            <!-- Customer Login -->
+            <div id="customer-form" class="role-form active">
+                <form action="/login" method="POST">
+                    <input type="hidden" name="role" value="customer">
+                    <div class="form-group">
+                        <label>Email or Phone</label>
+                        <input type="text" name="identifier" placeholder="Enter credentials" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Password</label>
+                        <input type="password" name="password" placeholder="••••••••" required>
+                    </div>
+                    <button type="submit" class="btn-premium btn-full">Sign In as Customer</button>
+                </form>
+                <p style="text-align:center; margin-top: 2rem; font-size: 0.9rem; color:var(--text-muted)">
+                    New to NextGen AutoCare? <a href="/register"
+                        style="color:var(--primary); text-decoration:none; font-weight:700">Create Account</a>
+                </p>
+            </div>
+
+            <!-- Technician Login -->
+            <div id="technician-form" class="role-form" style="display:none">
+                <form action="/login" method="POST">
+                    <input type="hidden" name="role" value="technician">
+                    <div class="form-group">
+                        <label>Technician ID</label>
+                        <input type="text" name="identifier" placeholder="TECH-XXXX" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Secure Password</label>
+                        <input type="password" name="password" placeholder="••••••••" required>
+                    </div>
+                    <button type="submit" class="btn-premium btn-full"
+                        style="background: var(--grad-primary);">Technician Access</button>
+                </form>
+            </div>
+
+            <!-- Admin Login -->
+            <div id="admin-form" class="role-form" style="display:none">
+                <form action="/login" method="POST">
+                    <input type="hidden" name="role" value="admin">
+                    <div class="form-group">
+                        <label>Admin ID</label>
+                        <input type="text" name="identifier" placeholder="ADMIN-XXXX" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Master Password</label>
+                        <input type="password" name="password" placeholder="••••••••" required>
+                    </div>
+                    <button type="submit" class="btn-premium btn-full"
+                        style="background: var(--text-main); color: var(--bg-card); border: 1px solid var(--primary);">Admin
+                        Portal</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        lucide.createIcons();
+        function switchLoginTab(element) {
+            const role = element.getAttribute('data-role');
+
+            // UI Update
+            document.querySelectorAll('.login-tab').forEach(t => t.classList.remove('active'));
+            element.classList.add('active');
+
+            // Form Update
+            document.querySelectorAll('.role-form').forEach(f => f.style.display = 'none');
+            document.getElementById(role + '-form').style.display = 'block';
+        }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register | Vehicle Services</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: linear-gradient(rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.9)),
+                url('https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?q=80&w=2000&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            min-height: 100vh;
+            padding: 4rem 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .register-card {
+            display: grid;
+            grid-template-columns: 350px 1fr;
+            width: 1100px;
+            min-height: 750px;
+            overflow: hidden;
+            border-radius: 40px;
+        }
+
+        .register-sidebar {
+            background: var(--grad-primary);
+            padding: 4rem;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .register-form-area {
+            padding: 5rem;
+            background: var(--bg-card);
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        .step-indicator {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 3rem;
+        }
+
+        .step-dot {
+            height: 4px;
+            flex: 1;
+            background: var(--bg-dark);
+            border-radius: 10px;
+        }
+
+        .step-dot.active {
+            background: var(--primary);
+            box-shadow: 0 0 10px var(--primary);
+        }
+
+        label {
+            font-weight: 600;
+            font-size: 0.85rem;
+            margin-bottom: 0.6rem;
+            color: #94a3b8;
+            display: block;
+        }
+
+        input,
+        select {
+            background: var(--bg-dark) !important;
+            border: 1px solid var(--border) !important;
+            height: 50px;
+            color: var(--text-main) !important;
+        }
+
+        @media (max-width: 1000px) {
+            .register-card {
+                grid-template-columns: 1fr;
+                width: 95%;
+            }
+
+            .register-sidebar {
+                display: none;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        #brand-preview {
+            width: 100%;
+            height: 200px;
+            border-radius: 20px;
+            object-fit: cover;
+            margin-top: 2rem;
+            display: none;
+            border: 2px solid var(--border);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            transition: all 0.4s ease;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="register-card glass animate">
+        <div class="register-sidebar">
+            <div>
+                <a href="/" class="logo" style="color:white; font-size: 2rem;">
+                    <img src="{{ url_for('static', filename='images/logo.png') }}" alt="NextGen" class="logo-img"
+                        style="height: 60px;">
+                    <span style="font-weight:800">NextGen</span>
+                </a>
+                <p style="margin-top: 2rem; opacity: 0.8; line-height: 1.6;">Join thousands of elite owners who trust
+                    NextGen AutoCare for their mechanical masterpieces.</p>
+            </div>
+
+            <div>
+                <div
+                    style="background: rgba(255,255,255,0.1); padding: 1.5rem; border-radius: 20px; border: 1px solid rgba(255,255,255,0.1);">
+                    <p
+                        style="font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 1rem;">
+                        Why join us?</p>
+                    <ul style="list-style: none; display: grid; gap: 1rem; font-size: 0.9rem;">
+                        <li style="display:flex; align-items:center; gap:0.5rem;"><i data-lucide="check-circle"
+                                style="width:16px;"></i> 24/7 Support Access</li>
+                        <li style="display:flex; align-items:center; gap:0.5rem;"><i data-lucide="check-circle"
+                                style="width:16px;"></i> Digital Service Vault</li>
+                        <li style="display:flex; align-items:center; gap:0.5rem;"><i data-lucide="check-circle"
+                                style="width:16px;"></i> Verified Master Techs</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="register-form-area">
+            <h2 style="font-size: 2.5rem; margin-bottom: 1rem;">Create Account</h2>
+            <p style="color:var(--text-muted); margin-bottom: 3rem;">Register your profile and vehicle details to get
+                started.</p>
+
+            <div id="preview-container" style="text-align: center;">
+                <img id="brand-preview" src="" alt="Brand Preview">
+            </div>
+
+            <div class="step-indicator">
+                <div class="step-dot active"></div>
+                <div class="step-dot active"></div>
+                <div class="step-dot active"></div>
+            </div>
+
+            <form action="/register" method="POST" onsubmit="return validateForm()">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Owner Full Name</label>
+                        <input type="text" name="name" placeholder="John Doe" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Phone Number</label>
+                        <input type="tel" name="phone" pattern="[6789][0-9]{9}" placeholder="9876543210" required>
+                    </div>
+                    <div class="form-group" style="grid-column: span 2;">
+                        <label>Email Address</label>
+                        <input type="email" name="email" placeholder="john@example.com" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Registration Number</label>
+                        <input type="text" name="reg_no" pattern="^[A-Z]{2}[0-9]{2}[A-Z]{1,2}[0-9]{4}$"
+                            placeholder="KA01AB1234" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Car Brand</label>
+                        <select name="brand" id="brand" onchange="updateModels()" required>
+                            <option value="">Select Brand</option>
+                            <option value="Maruti Suzuki">Maruti Suzuki</option>
+                            <option value="Hyundai">Hyundai</option>
+                            <option value="Tata Motors">Tata Motors</option>
+                            <option value="Mahindra">Mahindra</option>
+                            <option value="Toyota">Toyota</option>
+                            <option value="Honda">Honda</option>
+                            <option value="BMW">BMW</option>
+                            <option value="Skoda">Skoda</option>
+                            <option value="Kia">Kia</option>
+                            <option value="Volkswagen">Volkswagen</option>
+                            <option value="Renault">Renault</option>
+                            <option value="Audi">Audi</option>
+                            <option value="Mercedes-Benz">Mercedes-Benz</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Model</label>
+                        <select name="model" id="model" required>
+                            <option value="">Select Brand First</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Year</label>
+                        <input type="number" name="year" min="1990" max="2026" value="2024" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Password</label>
+                        <input type="password" name="password" id="password" placeholder="••••••••" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Confirm Password</label>
+                        <input type="password" id="confirm_password" placeholder="••••••••" required>
+                    </div>
+                </div>
+
+                <p id="error-msg"
+                    style="color:#ef4444; margin: 1rem 0; display:none; text-align:center; font-size: 0.9rem;"></p>
+
+                <div style="display: flex; gap: 1.5rem; margin-top: 3rem;">
+                    <button type="submit" class="btn-premium btn-full" style="height: 60px; font-size: 1.1rem;">Complete
+                        Registration</button>
+                    <a href="/login" class="glass"
+                        style="width: 150px; display: flex; align-items: center; justify-content: center; text-decoration: none; color: var(--text-main); font-weight: 600; border-radius: 50px;">Sign
+                        In</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        lucide.createIcons();
+        const modelsByBrand = {
+            "Maruti Suzuki": ["Swift", "Baleno", "Brezza", "Ertiga", "Grand Vitara"],
+            "Hyundai": ["i20", "Creta", "Verna", "Venue", "Alcazar"],
+            "Tata Motors": ["Nexon", "Punch", "Harrier", "Safari", "Altroz"],
+            "Mahindra": ["XUV700", "Scorpio-N", "Thar", "Bolero", "XUV300"],
+            "Toyota": ["Innova Hycross", "Fortuner", "Glanza", "Urban Cruiser"],
+            "Honda": ["City", "Amaze", "Elevate"],
+            "BMW": ["3 Series", "5 Series", "X1", "X3", "X5"],
+            "Audi": ["A4", "A6", "Q3", "Q5", "Q7"],
+            "Mercedes-Benz": ["C-Class", "E-Class", "GLA", "GLC", "GLE"],
+            "Skoda": ["Karoq", "Fabia", "Octavia", "Superb", "Kodiaq", "Slavia", "Rapid"],
+            "Kia": ["Seltos", "Cerato", "Sportage", "Sorento", "Optima", "Seltos", "Carens", "Carnival"],
+            "Volkswagen": ["Golf", "T-Cross", "T-Roc", "Tiguan", "Atlas", "Polo", "Vento", "Virtus"],
+            "Renault": ["Kwid", "Duster"]
+        };
+
+        const brandImages = {
+            'Maruti Suzuki': 'https://images.unsplash.com/photo-1549490349-8643362247b5?q=80&w=800',
+            'Hyundai': 'https://images.unsplash.com/photo-1583121274602-3e2820c69888?q=80&w=800',
+            'Tata Motors': 'https://images.unsplash.com/photo-1603386329225-868f9b1ee6c9?q=80&w=800',
+            'Mahindra': 'https://images.unsplash.com/photo-1620608146313-2df67cc85766?q=80&w=800',
+            'Toyota': 'https://images.unsplash.com/photo-1621007947382-bb3c3994e3fb?q=80&w=800',
+            'Honda': 'https://images.unsplash.com/photo-1616455572844-825649a67b47?q=80&w=800',
+            'BMW': 'https://images.unsplash.com/photo-1555215695-3004980ad54e?q=80&w=800',
+            'Skoda': 'https://images.unsplash.com/photo-1594541818129-417d4722a84a?q=80&w=800',
+            'Kia': 'https://images.unsplash.com/photo-1632243193044-8e979827d52b?q=80&w=800',
+            'Volkswagen': 'https://images.unsplash.com/photo-1617469767053-d3b508a0d182?q=80&w=800',
+            'Renault': 'https://images.unsplash.com/photo-1613134268686-235b2e5cc8f2?q=80&w=800',
+            'Audi': 'https://images.unsplash.com/photo-1606152421631-f22758296719?q=80&w=800',
+            'Mercedes-Benz': 'https://images.unsplash.com/photo-1618843479313-4b88afaa5e6c?q=80&w=800',
+            'Default': 'https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?q=80&w=800'
+        };
+
+        function updateModels() {
+            const brand = document.getElementById('brand').value;
+            const modelSelect = document.getElementById('model');
+            const preview = document.getElementById('brand-preview');
+
+            modelSelect.innerHTML = '<option value="">Select Model</option>';
+
+            if (brand) {
+                // Update Preview Image
+                preview.src = brandImages[brand] || brandImages['Default'];
+                preview.style.display = 'block';
+                preview.classList.add('animate');
+
+                // Update Models list
+                if (modelsByBrand[brand]) {
+                    modelsByBrand[brand].forEach(model => {
+                        const opt = document.createElement('option');
+                        opt.value = model;
+                        opt.textContent = model;
+                        modelSelect.appendChild(opt);
+                    });
+                }
+            } else {
+                preview.style.display = 'none';
+            }
+        }
+
+        function validateForm() {
+            const pass = document.getElementById('password').value;
+            const confirm = document.getElementById('confirm_password').value;
+            const errorMsg = document.getElementById('error-msg');
+
+            if (pass !== confirm) {
+                errorMsg.innerText = "Passwords do not match!";
+                errorMsg.style.display = "block";
+                return false;
+            }
+            return true;
+        }
+    </script>
+</body>
+
+</html>
